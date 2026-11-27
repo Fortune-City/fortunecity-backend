@@ -843,7 +843,7 @@ def create_blog_post(post: schemas.BlogPostCreate, current_user: models.User = D
     return new_post
 
 @app.get("/posts", response_model=List[schemas.BlogPostResponse])
-def get_blog_posts(skip: int = 0, limit: int = 20, status: str = None, db: Session = Depends(get_db)):
+def get_blog_posts(skip: int = 0, limit: int = 100, status: str = None, db: Session = Depends(get_db)):
     query = db.query(models.BlogPost)
     if status:
         query = query.filter(models.BlogPost.status == status)
